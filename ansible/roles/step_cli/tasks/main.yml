@@ -1,0 +1,19 @@
+---
+# file: ~/env/ansible/roles/step_cli/tasks/main.yml
+#
+# Install step-cli from Smallstep's official Debian repository
+
+- name: Install step-cli via package manager (Debian/Ubuntu)
+  ansible.builtin.include_tasks: install_apt.yml
+  when:
+    - ansible_os_family == "Debian"
+    - step_cli_install_method == "package"
+
+- name: Verify step-cli is installed
+  ansible.builtin.command: step version
+  register: step_cli_version_output
+  changed_when: false
+
+- name: Show installed step-cli version
+  ansible.builtin.debug:
+    msg: "{{ step_cli_version_output.stdout }}"

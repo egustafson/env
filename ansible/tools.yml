@@ -52,6 +52,9 @@
       # aider
       # cline
 
+      # Security/PKI tools
+      - { role: step_cli, tags: step_cli } ## step-cli certificate toolkit
+
 - name: Install JFrog CLI for Artifactory
   hosts: all
   become: true

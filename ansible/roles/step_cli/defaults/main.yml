@@ -1,0 +1,14 @@
+---
+# file: ~/env/ansible/roles/step_cli/defaults/main.yml
+#
+# Default variables for step-cli installation
+
+# Installation method: "package" (apt repo) or "binary" (direct download)
+step_cli_install_method: "package"
+
+# Specific version to pin, or "latest" to always get the current release.
+# Used only when step_cli_install_method == "binary".
+step_cli_version: "latest"
+
+# Destination directory for the binary (binary install only).
+step_cli_install_dir: "/usr/local/bin"

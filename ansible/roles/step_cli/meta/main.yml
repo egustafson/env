@@ -1,0 +1,23 @@
+---
+galaxy_info:
+  role_name: step_cli
+  author: egustafson
+  description: Install step-cli from Smallstep's official Debian repository
+  license: Apache-2.0
+  min_ansible_version: "2.12"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - focal
+        - jammy
+        - noble
+    - name: Debian
+      versions:
+        - bullseye
+        - bookworm
+        - trixie
+  categories:
+    - packaging
+    - development
+
+dependencies: []

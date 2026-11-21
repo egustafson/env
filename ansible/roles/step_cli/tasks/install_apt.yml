@@ -1,0 +1,38 @@
+---
+# file: ~/env/ansible/roles/step_cli/tasks/install_apt.yml
+#
+# Install step-cli from Smallstep's official Debian repository
+# Reference: https://smallstep.com/docs/step-cli/installation
+
+- name: step_cli | install prerequisite packages (apt)
+  become: true
+  ansible.builtin.apt:
+    name:
+      - curl
+      - gnupg
+      - apt-transport-https
+    state: present
+    update_cache: true
+
+- name: step_cli | download Smallstep GPG signing key
+  become: true
+  ansible.builtin.get_url:
+    url: https://packages.smallstep.com/keys/apt/repo-signing-key.gpg
+    dest: /etc/apt/keyrings/smallstep.asc
+    mode: "0644"
+
+- name: step_cli | add Smallstep apt repository
+  become: true
+  ansible.builtin.apt_repository:
+    repo: >-
+      deb [signed-by=/etc/apt/keyrings/smallstep.asc]
+      https://packages.smallstep.com/stable/debian debs main
+    filename: smallstep
+    state: present
+
+- name: step_cli | install step-cli package
+  become: true
+  ansible.builtin.apt:
+    name: step-cli
+    state: present
+    update_cache: true
