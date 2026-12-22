@@ -1,4 +1,4 @@
-;;; .emacs.d/init.el --- Emacs init file for Eric
+;;; .emacs.d/init.el --- Emacs init file for Eric  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
@@ -21,7 +21,7 @@
 ;;   see also:  https://elpa.gnu.org/packages/gnu-elpa-keyring-update.html
 ;;    (and env/initialize-emacs.el)
 ;;
-(setq gnutls-algorithm-priority "NORMAL:-VERS-TLS1.3")
+(setopt gnutls-algorithm-priority "NORMAL:-VERS-TLS1.3")
 (when (>= emacs-major-version 24)
   (progn
     (require 'package)
@@ -152,10 +152,6 @@
 (global-set-key [f11] 'enlarge-window)
 (global-set-key [f12] 'enlarge-window-horizontally)
 
-(add-hook 'shell-mode-hook
-  (function (lambda ()
-              (define-key shell-mode-map (kbd "<f9>") 'compilation-shell-minor-mode))))
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;; Load personal Libraries
@@ -208,6 +204,10 @@
 (autoload 'ruby-mode "ruby-mode" "Major mode for editing Ruby scripts." t)
 
 
+(use-package shell
+  :ensure nil
+  :bind (:map shell-mode-map
+              ("<f9>" . compilation-shell-minor-mode)))
 
 (use-package flycheck
   :ensure t
@@ -224,10 +224,13 @@
   :init
   (load-theme 'solarized-dark t))
 
+(use-package compile
+  :ensure nil
+  :custom
+  (comilation-read-command nil)) ;; don't prompt before compile
+
 (use-package smart-compile
-  :ensure t
-  :config
-  (setq compilation-read-command nil))  ;; don't prompt before compile
+  :ensure t)
 
 (use-package company
   :ensure t
@@ -356,12 +359,12 @@
   :mode "\\.js\\'")
 
 (use-package nxml-mode
+  :ensure nil
   :mode ("\\.xml\\'" "\\.xsl\\'" "\\.rng\\'" "\\xhtml\\'")
-  :init (setq nxml-syntax-highlight-flag t
-              nxml-auto-insert-xml-declaration-flag t)
-  :config
-  (add-hook 'nxml-mode-hook
-            (function (lambda () (setq nxml-slash-auto-complete-flag 1)))))
+  :custom
+  (nxml-syntax-highlight-flag t)
+  (nxml-auto-insert-xml-declaration-flag t)
+  (nxml-slash-auto-complete-flag 1))
 
 (use-package json-mode
   :ensure t
@@ -492,14 +495,14 @@
 ;; C formating variables
 ;;
 
-(setq c-indent-level 4)
-(setq c-argdecl-indent 4)
-(setq c-continued-statement-offset 4)
-(setq c-tab-always-indent t)
-(setq c-label-offset -4)
-(setq c++-empty-arglist-indent 4)
-(setq c++-friend-offset 0)
-(setq c++-comment-only-line-offset 0)
+(setopt c-indent-level 4)
+(setopt c-argdecl-indent 4)
+(setopt c-continued-statement-offset 4)
+(setopt c-tab-always-indent t)
+(setopt c-label-offset -4)
+(setopt c++-empty-arglist-indent 4)
+(setopt c++-friend-offset 0)
+(setopt c++-comment-only-line-offset 0)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;

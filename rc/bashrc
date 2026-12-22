@@ -87,6 +87,7 @@ fi
 if [ "$TERM" == "xterm-256color" ]; then
     export TERM="xterm"
 fi
+export COLORTERM="truecolor"
 
 ## Editor set-up (Emacs preferred)
 export EDITOR="emacs"

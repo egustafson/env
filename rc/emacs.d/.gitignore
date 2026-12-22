@@ -1,6 +1,7 @@
 *.elc
 auto-save-list
 /eln-cache
+/freebsd-elc-cache
 
 # ELPA - Emacs Lisp Package Archive
 elpa

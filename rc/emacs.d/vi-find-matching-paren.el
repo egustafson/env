@@ -1,7 +1,8 @@
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;; vi-find-matching-paren --- locate a matching paren -*- lexical-binding: t; -*-
+
+;;; Commentary:
+;;;   vi-find-matching-paren
 ;;;
-;;; vi-find-matching-paren
-;;; 
 ;;; Author:  ??? (Jaimel Lujan)
 ;;; Date:    ???
 ;;;
