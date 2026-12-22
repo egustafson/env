@@ -134,7 +134,6 @@
 ;; Key Mappings
 ;;
 (global-set-key "\C-x\C-g" 'goto-line)
-(global-set-key "\C-\\" 'vi-find-matching-paren)
 (global-set-key "\C-z" 'scroll-down)
 (global-set-key "\C-ct" 'tags-search)
 ;;(cond (not window-system
@@ -157,7 +156,6 @@
 ;; Load personal Libraries
 ;;
 (load "~/.emacs.d/comment")
-(load "~/.emacs.d/vi-find-matching-paren")
 (autoload 'pgp-encrypt-buffer "pgp" "Encrypt current buffer with PGP." t)
 
 
