@@ -11,6 +11,13 @@
 (when (version< emacs-version "24")
   (warn "This config needs Emacs 24 or greater, but this is %s." emacs-version))
 
+;; define `setopt for emacs versons <29.1
+(unless (fboundp 'setopt)
+  (defmacro setopt (&rest pairs)
+    `(progn
+       ,@(cl-loop for (var val) on pairs by #'cddr
+		  collect `(customize-set-variable ',var ,val)))))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;
 ;; ELPA - Emacs Lisp Package Archive
